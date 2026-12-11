@@ -679,6 +679,11 @@ p { margin: 0; color: var(--ink-secondary); text-wrap: pretty; }
   padding-top: calc(var(--nav-height) + 18px);
 }
 
+body[data-page="dashboard"] .ct-main,
+body[data-page="admin"] .ct-main {
+  padding-top: clamp(1.5rem, 4vh, 2.5rem);
+}
+
 .ct-section {
   position: relative;
   padding: clamp(2.8rem, 4.8vw, 4.5rem) 0;
