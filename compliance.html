@@ -1,0 +1,209 @@
+ <!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compliance, Storage &amp; Reports — ChemTrack</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Cpath d='M24 14h16M27 14v12L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L37 26V14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+</head>
+<body data-page="compliance">
+  <header id="ctHeaderMount"></header>
+
+  <main class="ct-main">
+    <!-- SECTION 1: Compliance Command Header & Overall Audit Score Ring -->
+    <section class="ct-section" data-section="1">
+      <div class="ct-container">
+        <div class="conic-glow-frame">
+          <div class="glass-panel" style="padding:clamp(1.8rem,3.6vw,3.2rem);">
+            <div class="grid-2" style="align-items:center;">
+              <div>
+                <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 01/08 · COMPLIANCE COMMAND</div>
+                <h1>Regulatory <span class="serif-emphasis">Audit Readiness</span></h1>
+                <p class="hero-lead">
+                  Live compliance health computed continuously from SDS verification coverage, approaching expiry dates, and regulatory inspection scores.
+                </p>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1.4rem;">
+                  <button type="button" id="compExportCsvBtn" class="btn btn-primary no-print" data-cursor="EXPORT">Download CSV Audit</button>
+                  <button type="button" id="compPrintBtn" class="btn btn-glass no-print" data-cursor="PRINT">Print Dossier</button>
+                </div>
+              </div>
+
+              <div style="display:grid;place-items:center;">
+                <div class="float-slow" style="position:relative;width:190px;height:190px;display:grid;place-items:center;">
+                  <svg viewBox="0 0 160 160" width="190" height="190" style="transform:rotate(-90deg);">
+                    <defs>
+                      <linearGradient id="auditRingGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0D9488"/>
+                        <stop offset="55%" stop-color="#2563EB"/>
+                        <stop offset="100%" stop-color="#7C3AED"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="80" cy="80" r="68" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="12"/>
+                    <circle id="compAuditRingCircle" cx="80" cy="80" r="68" fill="none" stroke="url(#auditRingGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="427" stroke-dashoffset="12"/>
+                  </svg>
+                  <div style="position:absolute;text-align:center;">
+                    <span class="mono-tag" style="color:var(--ink-muted);">AUDIT SCORE</span>
+                    <div id="compAuditScoreText" class="font-mono text-gradient" style="font-size:2.1rem;font-weight:700;">98.6%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Regulatory Framework Status Cards (OSHA/REACH/EPA) -->
+    <section class="ct-section" data-section="2">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 02/08 · FRAMEWORK STATUS</div>
+            <h2>Active <span class="serif-emphasis">Regulatory</span> Frameworks</h2>
+          </div>
+        </div>
+        <div class="stagger-grid-4 gsap-stagger" id="compFrameworkGrid" style="padding-bottom:18px;"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Safe Storage & PPE Handling Protocol Matrix -->
+    <section class="ct-section" data-section="3">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 03/08 · PPE &amp; CONTAINMENT</div>
+            <h2>Safe Storage &amp; <span class="serif-emphasis">PPE Matrix</span></h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="mol-switch-pill is-active" data-ppe-tab="Flammable">Flammable</button>
+            <button type="button" class="mol-switch-pill" data-ppe-tab="Corrosive">Corrosive</button>
+            <button type="button" class="mol-switch-pill" data-ppe-tab="Oxidizer">Oxidizer</button>
+            <button type="button" class="mol-switch-pill" data-ppe-tab="Toxic">Toxic</button>
+          </div>
+        </div>
+        <div class="grid-3 gsap-stagger" id="compPpeMatrixOut"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Interactive Stock & Expiry Analytics Charts (SVG) -->
+    <section class="ct-section" data-section="4">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 04/08 · TELEMETRY ANALYTICS</div>
+            <h2>Stock &amp; Expiry <span class="serif-emphasis">Analytics</span></h2>
+          </div>
+        </div>
+        <div class="split-asymmetric">
+          <div class="glass-panel" style="padding:24px;">
+            <span class="mono-tag" style="color:var(--accent-coral);">SKU DISTRIBUTION BY HAZARD CLASS</span>
+            <h3 style="margin:6px 0 18px;">Hazard Class Concentration</h3>
+            <div id="compHazardChart"></div>
+          </div>
+          <div class="glass-panel" style="padding:24px;">
+            <span class="mono-tag" style="color:var(--accent-coral);">SHELF-LIFE HORIZON BUCKETS</span>
+            <h3 style="margin:6px 0 12px;">Reagent Expiry Forecast</h3>
+            <div id="compExpirySvg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 (NEW): Interactive Spill Response & Emergency Drill Playbook -->
+    <section class="ct-section" data-section="5">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 05/08 · SPILL DRILL PLAYBOOK</div>
+            <h2>Emergency Response <span class="serif-emphasis">SOP Drill</span></h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="mol-switch-pill is-active" data-drill-key="acid">Acid Neutralization</button>
+            <button type="button" class="mol-switch-pill" data-drill-key="solvent">Flammable Vapor</button>
+            <button type="button" class="mol-switch-pill" data-drill-key="azide">Azide Containment</button>
+          </div>
+        </div>
+        <div class="grid-4" id="compDrillSteps"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 (NEW): EPA Tier II & REACH Threshold Radar -->
+    <section class="ct-section" data-section="6">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 06/08 · STATUTORY CAPS</div>
+            <h2>EPA Tier II &amp; <span class="serif-emphasis">REACH Thresholds</span></h2>
+          </div>
+        </div>
+        <div class="grid-4 gsap-stagger" id="compThresholdRadar"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Upcoming Expiry Alerts & Audit Log Table with CSV/Print Export -->
+    <section class="ct-section" id="audit-log" data-section="7">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 07/08 · EXPIRY &amp; AUDIT LEDGER</div>
+            <h2>Upcoming Expiry <span class="serif-emphasis">Watchlist</span></h2>
+          </div>
+        </div>
+        <div class="glass-panel" style="padding:20px;">
+          <div class="table-wrap">
+            <table class="ct-table">
+              <thead>
+                <tr>
+                  <th>Chemical &amp; CAS</th>
+                  <th>Batch</th>
+                  <th>Hazard Class</th>
+                  <th>Stock Level</th>
+                  <th>Expiry Date</th>
+                  <th>Status</th>
+                  <th>16-Sec SDS</th>
+                </tr>
+              </thead>
+              <tbody id="compAuditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: Inspection Schedule CTA & Footer -->
+    <section class="ct-section ct-section-footer" data-section="8">
+      <div class="ct-container">
+        <div class="conic-glow-frame" style="margin-bottom:2rem;">
+          <div class="glass-panel cta-banner" style="margin-bottom:0;">
+            <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+              <div class="editorial-photo-frame" style="width:140px;height:105px;flex-shrink:0;">
+                <img src="assets/compliance-vault.jpg" alt="Automated chemical storage vault">
+              </div>
+              <div>
+                <span class="mono-tag" style="color:var(--accent-coral);">SECTION 08/08 · SCHEDULE AUDIT</span>
+                <h2 style="margin-top:8px;">Need to Sign Off an <span class="serif-emphasis">Inspection Cycle</span>?</h2>
+                <p style="margin-top:8px;max-width:48ch;">Launch the Admin Command Center to verify pending SDS revisions, lock zones, or resolve researcher replenishment requests.</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="admin.html" class="btn btn-primary" data-cursor="ADMIN">Manage Inspections</a>
+              <a href="contact.html" class="btn btn-glass" data-cursor="BOOK">Request External Auditor</a>
+            </div>
+          </div>
+        </div>
+        <div data-footer-mount="full"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Hazmat Support — ChemTrack</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Cpath d='M24 14h16M27 14v12L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L37 26V14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+</head>
+<body data-page="contact">
+  <header id="ctHeaderMount"></header>
+
+  <main class="ct-main">
+    <!-- SECTION 1: Technical Support Hero -->
+    <section class="ct-section" data-section="1">
+      <div class="ct-container">
+        <div class="conic-glow-frame">
+          <div class="glass-panel hero-split">
+            <div>
+              <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 01/08 · TECHNICAL &amp; HAZMAT RESPONSE</div>
+              <h1>24/7 Chemical <span class="serif-emphasis">Safety Desk</span></h1>
+              <p class="hero-lead">
+                Direct connection to certified Chemical Hygiene Officers, REACH compliance counsel, and round-the-clock spill emergency hotlines.
+              </p>
+            </div>
+            <div class="editorial-photo-frame float-slow" style="height:260px;">
+              <img src="assets/sector-semiconductor.jpg" alt="Cleanroom support desk optical instrumentation">
+              <div class="photo-caption-hud"><span>GLOBAL EHS DESK</span><span>&lt;12 MIN SLA</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Categorized Inquiry & Hazmat Assistance Form -->
+    <section class="ct-section" data-section="2">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 02/08 · DISPATCH FORM</div>
+            <h2>Submit a <span class="serif-emphasis">Support</span> Ticket</h2>
+          </div>
+        </div>
+        <div class="glass-panel" style="padding:clamp(1.6rem,3vw,2.6rem);">
+          <form id="contactInquiryForm" style="display:grid;gap:16px;">
+            <div class="grid-3">
+              <div>
+                <label for="conName" class="ct-label">Researcher / Officer Name</label>
+                <input type="text" id="conName" class="ct-input" placeholder="Dr. Elena Vance" required>
+              </div>
+              <div>
+                <label for="conEmail" class="ct-label">Lab Email</label>
+                <input type="email" id="conEmail" class="ct-input" placeholder="elena.vance@chemtrack.io" required>
+              </div>
+              <div>
+                <label for="conCategory" class="ct-label">Inquiry Category</label>
+                <select id="conCategory" class="ct-select">
+                  <option value="SDS Clarification">16-Section SDS Clarification</option>
+                  <option value="Spill & Containment">Spill / Neutralization Protocol</option>
+                  <option value="REACH / OSHA Audit">REACH / OSHA Regulatory Audit</option>
+                  <option value="Sensor Calibration">Storage Telemetry Calibration</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="conMessage" class="ct-label">Detailed Inquiry or CAS / Zone Reference</label>
+              <textarea id="conMessage" rows="4" class="ct-textarea" placeholder="Include CAS numbers, storage zone IDs, or sensor alerts..." required></textarea>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <span class="font-mono" style="font-size:0.78rem;color:var(--ink-muted);">Median response SLA: &lt; 12 minutes for Hazmat Tier</span>
+              <button type="submit" class="btn btn-primary" data-cursor="SEND">Dispatch Support Ticket</button>
+            </div>
+          </form>
+          <div id="contactConfirmBox" class="glass-card" style="display:none;margin-top:16px;padding:18px;border-color:rgba(24,154,116,0.45);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 24/7 Chemical Emergency Response Hotlines -->
+    <section class="ct-section" data-section="3">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 03/08 · EMERGENCY HOTLINES</div>
+            <h2>Immediate <span class="serif-emphasis">Hazmat</span> Channels</h2>
+          </div>
+        </div>
+        <div class="grid-3 gsap-stagger">
+          <article class="glass-card" style="padding:24px;">
+            <span class="badge badge-hazard">CRITICAL SPILL / FIRE</span>
+            <h3 style="margin:12px 0 6px;">CHEMTREC 24/7 Dispatch</h3>
+            <p style="font-size:0.88rem;margin-bottom:14px;">North America &amp; International hazardous materials incident command.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong class="font-mono">+1-800-424-9300</strong>
+              <button type="button" class="btn btn-glass btn-sm" data-copy-phone="+1-800-424-9300">Copy</button>
+            </div>
+          </article>
+          <article class="glass-card" style="padding:24px;">
+            <span class="badge badge-warn">TOXIC EXPOSURE</span>
+            <h3 style="margin:12px 0 6px;">National Poison Control</h3>
+            <p style="font-size:0.88rem;margin-bottom:14px;">Immediate medical guidance for inhalation, ocular, or dermal exposure.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong class="font-mono">+1-800-222-1222</strong>
+              <button type="button" class="btn btn-glass btn-sm" data-copy-phone="+1-800-222-1222">Copy</button>
+            </div>
+          </article>
+          <article class="glass-card" style="padding:24px;">
+            <span class="badge badge-coral">ON-CAMPUS EHS</span>
+            <h3 style="margin:12px 0 6px;">ChemTrack Internal Command</h3>
+            <p style="font-size:0.88rem;margin-bottom:14px;">On-site ventilation override &amp; zone quarantine support extension.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong class="font-mono">+1-415-890-4410</strong>
+              <button type="button" class="btn btn-glass btn-sm" data-copy-phone="+1-415-890-4410">Copy</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 (NEW): Interactive Emergency Dispatch SLA & Routing Matrix -->
+    <section class="ct-section" data-section="4">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 04/08 · DISPATCH SLA PIPELINE</div>
+            <h2>Live Incident <span class="serif-emphasis">Routing Matrix</span></h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="mol-switch-pill is-active" data-sla-tier="p1">P1 · Containment Lock</button>
+            <button type="button" class="mol-switch-pill" data-sla-tier="p2">P2 · SDS Revision</button>
+            <button type="button" class="mol-switch-pill" data-sla-tier="p3">P3 · Sensor Zeroing</button>
+          </div>
+        </div>
+        <div class="glass-panel" style="padding:24px;" id="contactSlaOut"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Regional Lab Support Hubs -->
+    <section class="ct-section" data-section="5">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 05/08 · GLOBAL HUBS</div>
+            <h2>Regional Lab <span class="serif-emphasis">Support Hubs</span></h2>
+          </div>
+        </div>
+        <div class="split-asymmetric" style="margin-bottom:1.4rem;">
+          <div class="editorial-photo-frame" style="height:185px;">
+            <img src="assets/about-architecture.jpg" alt="San Francisco and Zurich regional research hubs">
+            <div class="photo-caption-hud"><span>AMERICAS &amp; EU</span><span>BIOTECH CORRIDORS</span></div>
+          </div>
+          <div class="editorial-photo-frame" style="height:185px;">
+            <img src="assets/sector-pharma.jpg" alt="GMP synthesis regional lab hub">
+            <div class="photo-caption-hud"><span>APAC HUB</span><span>GMP &amp; FAB CLEANROOMS</span></div>
+          </div>
+        </div>
+        <div class="stagger-grid-4 gsap-stagger" style="padding-bottom:18px;">
+          <div class="glass-card" style="padding:20px;">
+            <span class="mono-tag" style="color:var(--accent-coral);">AMERICAS WEST</span>
+            <h3 style="margin:8px 0;">San Francisco Hub</h3>
+            <p style="font-size:0.84rem;margin-bottom:10px;">Mission Bay Biotech Corridor · Suite 400</p>
+            <div class="font-mono" style="font-size:0.9rem;">Local: <strong data-tz="America/Los_Angeles">--:--:--</strong></div>
+          </div>
+          <div class="glass-card" style="padding:20px;">
+            <span class="mono-tag" style="color:var(--accent-coral);">AMERICAS EAST</span>
+            <h3 style="margin:8px 0;">Boston Compliance</h3>
+            <p style="font-size:0.84rem;margin-bottom:10px;">Kendall Square Lab Ops · Bldg 12</p>
+            <div class="font-mono" style="font-size:0.9rem;">Local: <strong data-tz="America/New_York">--:--:--</strong></div>
+          </div>
+          <div class="glass-card" style="padding:20px;">
+            <span class="mono-tag" style="color:var(--accent-coral);">EU REACH DESK</span>
+            <h3 style="margin:8px 0;">Zurich Center</h3>
+            <p style="font-size:0.84rem;margin-bottom:10px;">Technoparkstrasse · EU Regulatory Unit</p>
+            <div class="font-mono" style="font-size:0.9rem;">Local: <strong data-tz="Europe/Zurich">--:--:--</strong></div>
+          </div>
+          <div class="glass-card" style="padding:20px;">
+            <span class="mono-tag" style="color:var(--accent-coral);">APAC FAB HUB</span>
+            <h3 style="margin:8px 0;">Singapore Hub</h3>
+            <p style="font-size:0.84rem;margin-bottom:10px;">Biopolis Drive · Cleanroom Telemetry</p>
+            <div class="font-mono" style="font-size:0.9rem;">Local: <strong data-tz="Asia/Singapore">--:--:--</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 (NEW): On-Site Lab Safety Audit & Training Workshop Booking -->
+    <section class="ct-section" data-section="6">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 06/08 · CERTIFICATION TRAINING</div>
+            <h2>Book On-Site <span class="serif-emphasis">Safety Workshop</span></h2>
+          </div>
+        </div>
+        <div class="glass-panel" style="padding:clamp(1.5rem,3vw,2.5rem);">
+          <form id="contactWorkshopForm" style="display:grid;gap:14px;">
+            <div class="grid-4">
+              <div>
+                <label for="wksTopic" class="ct-label">Workshop Module</label>
+                <select id="wksTopic" class="ct-select">
+                  <option value="GHS & 16-Sec SDS Mastery">GHS &amp; 16-Sec SDS Mastery</option>
+                  <option value="Cryo & Peroxide Segregation">Cryo &amp; Peroxide Segregation</option>
+                  <option value="OSHA HazCom Audit Readiness">OSHA HazCom Audit Readiness</option>
+                </select>
+              </div>
+              <div>
+                <label for="wksTeamSize" class="ct-label">Lab Personnel Count</label>
+                <input type="number" id="wksTeamSize" class="ct-input" min="2" max="120" value="12" required>
+              </div>
+              <div>
+                <label for="wksDate" class="ct-label">Preferred Session Date</label>
+                <input type="date" id="wksDate" class="ct-input" value="2026-12-22" required>
+              </div>
+              <div>
+                <label for="wksEmail" class="ct-label">Coordinator Email</label>
+                <input type="email" id="wksEmail" class="ct-input" placeholder="lab.lead@chemtrack.io" required>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary" data-cursor="BOOK">Reserve Safety Session</button>
+            </div>
+          </form>
+          <div id="wksConfirmBox" class="glass-card" style="display:none;margin-top:14px;padding:16px;border-color:rgba(24,154,116,0.45);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Interactive Spring-Animated FAQ Accordion -->
+    <section class="ct-section" data-section="7">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 07/08 · KNOWLEDGE BASE</div>
+            <h2>Frequently Asked <span class="serif-emphasis">Safety Questions</span></h2>
+          </div>
+        </div>
+        <div style="display:grid;gap:12px;">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger">How do dispenses in the Researcher Dashboard sync with Admin Command? <span>+</span></button>
+            <div class="faq-body"><div class="faq-body-inner"><p>Every dispense or restock commits atomically to ChemTrack's shared <code>localStorage</code> state and triggers instant cross-tab storage events, updating liquid wave tanks across Home, Inventory, Compliance, and Admin views.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">Are all 16 GHS Safety Data Sheet sections available offline or in print? <span>+</span></button>
+            <div class="faq-body"><div class="faq-body-inner"><p>Yes. Every compound in the Vault carries a full 16-section SDS with a dedicated Print Dossier mode and emergency CSV export accessible even during planned calibration windows.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">How does the Co-Storage Compatibility Matrix evaluate reactivity risks? <span>+</span></button>
+            <div class="faq-body"><div class="faq-body-inner"><p>It cross-references NFPA/EPA reactive group pairings—flagging lethal interactions like Sodium Azide + Acids (HN3 gas) or Acetone + Hydrogen Peroxide (TATP peroxide risk) automatically.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">Can Compliance Admins quarantine a storage zone immediately? <span>+</span></button>
+            <div class="faq-body"><div class="faq-body-inner"><p>Yes. Inside Section 3 of the Admin Command Center, officers can engage a Quarantine Lock on Zones A–D, instantly flagging environmental telemetry across the platform.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: Documentation Quick-Links & Footer -->
+    <section class="ct-section ct-section-footer" data-section="8">
+      <div class="ct-container">
+        <div class="conic-glow-frame" style="margin-bottom:2rem;">
+          <div class="glass-panel cta-banner" style="margin-bottom:0;">
+            <div>
+              <span class="mono-tag" style="color:var(--accent-coral);">SECTION 08/08 · DOCUMENTATION LINKS</span>
+              <h2 style="margin-top:8px;">Jump Directly to <span class="serif-emphasis">Core Modules</span></h2>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="inventory.html" class="btn btn-primary" data-cursor="SDS">SDS Vault</a>
+              <a href="compliance.html" class="btn btn-glass" data-cursor="AUDIT">Audit Ledger</a>
+              <a href="maintenance.html" class="btn btn-glass" data-cursor="STATUS">System Telemetry</a>
+            </div>
+          </div>
+        </div>
+        <div data-footer-mount="full"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

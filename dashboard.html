@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Researcher Dashboard — ChemTrack</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Cpath d='M24 14h16M27 14v12L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L37 26V14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+</head>
+<body data-page="dashboard">
+  <header id="ctHeaderMount"></header>
+
+  <main class="ct-main">
+    <!-- SECTION 1: Researcher Welcome HUD & Quick Dispense Bar -->
+    <section class="ct-section" data-section="1">
+      <div class="ct-container">
+        <div class="glass-panel" style="padding:clamp(1.6rem,3vw,2.6rem);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.4rem;">
+            <div>
+              <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 01/06 · <span id="dashSessionBadge">RESEARCHER BENCH HUD</span></div>
+              <h1>Welcome, <span id="dashUserName" class="serif-emphasis">Dr. Elena Vance</span></h1>
+              <p id="dashUserMeta" class="font-mono" style="font-size:0.82rem;margin-top:6px;">Synthesis Bay A &amp; D · Level 3 Bio-Chem</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="admin.html" class="btn btn-glass btn-sm">Switch to Admin HUD</a>
+              <button type="button" id="dashLogoutBtn" class="btn btn-danger btn-sm">Sign Out</button>
+            </div>
+          </div>
+
+          <form id="dashQuickJumpForm" class="hero-search-bar" style="margin-top:0;">
+            <input type="text" id="dashQuickInput" placeholder="Quick Dispense Lookup: type Acetone, Benzene, or CAS 67-64-1...">
+            <button type="submit" class="btn btn-primary" data-cursor="SELECT">Select for Dispense</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Personal Chemical Usage & Safety KPI Cards -->
+    <section class="ct-section" data-section="2">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 02/06 · BENCH TELEMETRY</div>
+            <h2>Researcher Usage &amp; <span class="serif-emphasis">Safety KPIs</span></h2>
+          </div>
+        </div>
+        <div class="grid-4" id="dashKpiGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Dispense / Request Chemical Interactive Form -->
+    <section class="ct-section" data-section="3">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 03/06 · LIVE LEDGER WITHDRAWAL</div>
+            <h2>Dispense or <span class="serif-emphasis">Request Chemical</span></h2>
+          </div>
+          <p class="section-desc">Submitting a dispense deducts volume immediately from shared <code>localStorage</code> stock across Inventory and Admin Command.</p>
+        </div>
+
+        <div class="glass-panel" style="padding:clamp(1.6rem,3vw,2.6rem);">
+          <form id="dashDispenseForm" style="display:grid;gap:16px;">
+            <div class="grid-3">
+              <div>
+                <label for="dispChemSelect" class="ct-label">Select Compound</label>
+                <select id="dispChemSelect" class="ct-select"></select>
+              </div>
+              <div>
+                <label for="dispActionType" class="ct-label">Transaction Mode</label>
+                <select id="dispActionType" class="ct-select">
+                  <option value="dispense">Dispense from Tank (Deduct Live Stock)</option>
+                  <option value="request">Request Stock Replenishment (Queue for Admin)</option>
+                </select>
+              </div>
+              <div>
+                <label for="dispAmount" class="ct-label">Volume / Mass (L or kg)</label>
+                <input type="number" id="dispAmount" class="ct-input" min="0.1" step="0.1" placeholder="1.5" required>
+              </div>
+            </div>
+            <div>
+              <label for="dispPurpose" class="ct-label">Experiment / Protocol ID &amp; Fume Hood Notes</label>
+              <input type="text" id="dispPurpose" class="ct-input" placeholder="e.g. PRJ-704 Mobile Phase Extraction (Hood #3)" required>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <span class="font-mono" style="font-size:0.78rem;color:var(--ink-muted);">All withdrawals commit atomically to shared ChemTrack audit ledger.</span>
+              <button type="submit" class="btn btn-primary" data-cursor="COMMIT">Commit Stock Transaction</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Assigned Storage Bay & Active SDS Quick-Access Grid -->
+    <section class="ct-section" data-section="4">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 04/06 · ASSIGNED CONTAINMENT</div>
+            <h2>Assigned Bays &amp; <span class="serif-emphasis">Active SDS</span></h2>
+          </div>
+        </div>
+        <div class="grid-3" id="dashBayGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Personal Dispense History & Expiry Watchlist Table -->
+    <section class="ct-section" data-section="5">
+      <div class="ct-container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 05/06 · CUSTODY LOG</div>
+            <h2>Dispense History &amp; <span class="serif-emphasis">Ledger Feed</span></h2>
+          </div>
+        </div>
+        <div class="glass-panel" style="padding:20px;">
+          <div class="table-wrap">
+            <table class="ct-table">
+              <thead>
+                <tr>
+                  <th>Log ID</th>
+                  <th>Compound</th>
+                  <th>Action</th>
+                  <th>Delta</th>
+                  <th>Protocol / Purpose</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="dashHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Safety Compliance Checklist & Footer -->
+    <section class="ct-section ct-section-footer" data-section="6">
+      <div class="ct-container">
+        <div class="glass-panel" style="padding:clamp(1.5rem,3vw,2.4rem);margin-bottom:2rem;">
+          <span class="mono-tag" style="color:var(--accent-coral);">SECTION 06/06 · DAILY BENCH PRE-CHECK</span>
+          <h2 style="margin:6px 0 14px;">Safety Compliance <span class="serif-emphasis">Checklist</span></h2>
+          <div class="grid-4">
+            <label class="glass-card" style="padding:16px;display:flex;align-items:center;gap:10px;cursor:pointer;">
+              <input type="checkbox" data-check-key="fumeHood">
+              <span>Fume Hood Sash &amp; Face Velocity (100 fpm) Verified</span>
+            </label>
+            <label class="glass-card" style="padding:16px;display:flex;align-items:center;gap:10px;cursor:pointer;">
+              <input type="checkbox" data-check-key="ppeVerified">
+              <span>Viton / Butyl Gloves &amp; Splash Goggles Inspected</span>
+            </label>
+            <label class="glass-card" style="padding:16px;display:flex;align-items:center;gap:10px;cursor:pointer;">
+              <input type="checkbox" data-check-key="spillKit">
+              <span>Zone Neutralizer &amp; Spill Kit Sealed</span>
+            </label>
+            <label class="glass-card" style="padding:16px;display:flex;align-items:center;gap:10px;cursor:pointer;">
+              <input type="checkbox" data-check-key="eyewash">
+              <span>ANSI Z358.1 Eyewash Weekly Flush Logged</span>
+            </label>
+          </div>
+        </div>
+        <div data-footer-mount="full"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

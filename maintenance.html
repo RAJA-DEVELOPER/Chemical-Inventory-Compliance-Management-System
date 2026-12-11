@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Containment Calibration &amp; Maintenance — ChemTrack</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Cpath d='M24 14h16M27 14v12L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L37 26V14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+</head>
+<body data-page="maintenance">
+  <header id="ctHeaderMount"></header>
+
+  <main class="ct-main">
+    <!-- SECTION 1: Containment Calibration Hero with Live JetBrains Mono Countdown Timer -->
+    <section class="ct-section" data-section="1">
+      <div class="ct-container">
+        <div class="glass-panel" style="padding:clamp(2rem,4vw,3.4rem);">
+          <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 01/06 · CONTAINMENT CALIBRATION WINDOW</div>
+          <h1>Scheduled Sensor <span class="serif-emphasis">Recalibration</span></h1>
+          <p class="hero-lead" style="margin-bottom:1.6rem;">
+            Periodic cryo-vault thermocouple calibration and audit ledger snapshotting are underway. Emergency read-only SDS Vault remains online.
+          </p>
+
+          <div class="countdown-grid" aria-live="polite">
+            <div class="countdown-cell"><span class="num" id="maintDays">00</span><span class="mono-tag">Days</span></div>
+            <div class="countdown-cell"><span class="num" id="maintHours">03</span><span class="mono-tag">Hours</span></div>
+            <div class="countdown-cell"><span class="num" id="maintMins">42</span><span class="mono-tag">Minutes</span></div>
+            <div class="countdown-cell"><span class="num" id="maintSecs">18</span><span class="mono-tag">Seconds</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Subsystem Health Telemetry -->
+    <section class="ct-section" data-section="2">
+      <div class="ct-container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 02/06 · SUBSYSTEM HEALTH</div>
+            <h2>Live Core <span class="serif-emphasis">Telemetry</span></h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="glass-card" style="padding:22px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="mono-tag">SDS VAULT</span>
+              <span class="badge badge-safe">ONLINE · 14ms</span>
+            </div>
+            <h3>16-Section SDS Registry</h3>
+            <p style="font-size:0.88rem;margin-top:6px;">High-availability replica serving emergency GHS pictograms and hazard statements uninterrupted.</p>
+          </div>
+          <div class="glass-card" style="padding:22px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="mono-tag">SENSOR GRID</span>
+              <span class="badge badge-warn">CALIBRATING</span>
+            </div>
+            <h3>Cryo &amp; Fume Telemetry</h3>
+            <p style="font-size:0.88rem;margin-top:6px;">NIST-traceable thermal drift probe check across Zones A, B, C, and D.</p>
+          </div>
+          <div class="glass-card" style="padding:22px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="mono-tag">AUDIT CORE</span>
+              <span class="badge badge-coral">SNAPSHOT SYNC</span>
+            </div>
+            <h3>21 CFR Part 11 Ledger</h3>
+            <p style="font-size:0.88rem;margin-top:6px;">Hashing quarterly OSHA HazCom and REACH inventory custody records.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Scheduled Maintenance Window Timeline -->
+    <section class="ct-section" data-section="3">
+      <div class="ct-container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow"><span class="pulse-dot"></span> SECTION 03/06 · PHASE TIMELINE</div>
+            <h2>Calibration <span class="serif-emphasis">Sequence</span></h2>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="glass-card" style="padding:20px;">
+            <span class="badge badge-safe">STAGE 01 · COMPLETE</span>
+            <h4 style="margin:10px 0 6px;">Fume Manifold Purge</h4>
+            <p style="font-size:0.84rem;">Zero-residue nitrogen purge completed on analytical lines.</p>
+          </div>
+          <div class="glass-card" style="padding:20px;">
+            <span class="badge badge-safe">STAGE 02 · COMPLETE</span>
+            <h4 style="margin:10px 0 6px;">Immutable Ledger Backup</h4>
+            <p style="font-size:0.84rem;">All chemical batches and custody logs snapshotted cleanly.</p>
+          </div>
+          <div class="glass-card" style="padding:20px;border-color:var(--accent-coral);">
+            <span class="badge badge-warn">STAGE 03 · IN PROGRESS</span>
+            <h4 style="margin:10px 0 6px;">Zone B Cryo Probe Zeroing</h4>
+            <p style="font-size:0.84rem;">Calibrating 2–8 °C peroxide storage thermistor arrays.</p>
+          </div>
+          <div class="glass-card" style="padding:20px;">
+            <span class="badge badge-info">STAGE 04 · QUEUED</span>
+            <h4 style="margin:10px 0 6px;">Containment Seal Check</h4>
+            <p style="font-size:0.84rem;">Final differential pressure test before full write mode resumes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Emergency Offline SDS Access Notice -->
+    <section class="ct-section" data-section="4">
+      <div class="ct-container">
+        <div class="glass-panel cta-banner" style="margin-bottom:0;">
+          <div>
+            <span class="mono-tag" style="color:var(--accent-hazard);">SECTION 04/06 · OFFLINE CONTINGENCY</span>
+            <h2 style="margin-top:6px;">Emergency Offline <span class="serif-emphasis">SDS Access</span></h2>
+            <p style="margin-top:6px;max-width:54ch;">Download a local snapshot CSV of all indexed CAS records, hazard tiers, and storage bays for offline emergency binder reference.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" id="maintOfflineCsvBtn" class="btn btn-primary" data-cursor="SAVE">Download Offline Registry</button>
+            <a href="inventory.html" class="btn btn-glass">Browse Live Vault</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Alert Notification Email Signup -->
+    <section class="ct-section" data-section="5">
+      <div class="ct-container">
+        <div class="glass-panel" style="padding:clamp(1.5rem,3vw,2.4rem);">
+          <span class="mono-tag" style="color:var(--accent-coral);">SECTION 05/06 · COMPLETION NOTIFICATION</span>
+          <h2 style="margin:6px 0 12px;">Receive <span class="serif-emphasis">All-Clear</span> Telemetry Alert</h2>
+          <form id="maintAlertForm" class="hero-search-bar" style="margin-top:0;">
+            <input type="email" id="maintAlertEmail" placeholder="Enter institutional email for restoration SMS/Email alert..." required>
+            <button type="submit" class="btn btn-primary">Notify Me</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Footer -->
+    <section class="ct-section ct-section-footer" data-section="6">
+      <div class="ct-container">
+        <div data-footer-mount="full"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
